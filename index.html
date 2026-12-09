@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Delay Predictor</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #6dd5ed, #2193b0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-label {
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      font-size: 18px;
+    }
+
+    .prediction-result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card col-md-8 col-lg-6 bg-light">
+    <h2 class="text-center">Delay Predictor</h2>
+
+    <form action="{{ url_for('predict') }}" method="post">
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Year</label>
+          <input type="number" class="form-control" name="year" placeholder="e.g. 2023" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Month</label>
+          <input type="number" class="form-control" name="month" placeholder="1 - 12" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Day</label>
+          <input type="number" class="form-control" name="day" placeholder="1 - 31" required>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-6">
+          <label class="form-label">Airline</label>
+          <select class="form-select" name="carrier" required>
+            <option value="" disabled selected>Select Airline</option>
+            <option value="UA">United Airlines (UA)</option>
+            <option value="AA">American Airlines (AA)</option>
+            <option value="DL">Delta Airlines (DL)</option>
+            <!-- Add more as needed -->
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">From (Origin)</label>
+          <select class="form-select" name="origin" required>
+            <option value="" disabled selected>Select Origin</option>
+            <option value="JFK">JFK</option>
+            <option value="LGA">LGA</option>
+            <option value="EWR">EWR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-12">
+          <label class="form-label">To (Destination)</label>
+          <select class="form-select" name="dest" required>
+            <option value="" disabled selected>Select Destination</option>
+            <option value="LAX">LAX</option>
+            <option value="ORD">ORD</option>
+            <option value="ATL">ATL</option>
+            <!-- Add more as needed -->
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Predict Delay</button>
+      </div>
+    </form>
+
+    {% if prediction_text == 0 %}
+    <div class="prediction-result text-success text-center">✅ Flight is **not delayed**</div>
+    {% elif prediction_text == 1 %}
+    <div class="prediction-result text-danger text-center">⚠️ Flight **is delayed**</div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
